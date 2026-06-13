@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chikmik Hotel Guwahati</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #1f1a17;
+      --muted: #695b51;
+      --accent: #bb7b36;
+      --accent-dark: #7f4f1d;
+      --line: rgba(31, 26, 23, 0.08);
+      --shadow: 0 20px 50px rgba(49, 31, 17, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 217, 177, 0.65), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(215, 234, 255, 0.55), transparent 28%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 250, 245, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 30px 0 20px;
+    }
+
+    .hero-shell {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-gallery {
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      padding: 48px;
+      background:
+        linear-gradient(135deg, rgba(16, 12, 10, 0.54), rgba(16, 12, 10, 0.18)),
+        url("https://p16-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/897bddcd1c07bf9b79a14db956fe7756~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546295&x-signature=rO%2Bbj2uBc9u5FHzo55IEJeVpknk%3D")
+        center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 11ch;
+    }
+
+    .hero-copy p {
+      max-width: 58ch;
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 18px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #17110d;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-gallery {
+      display: grid;
+      grid-template-rows: 1.1fr 0.9fr;
+      gap: 16px;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 260px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #ddd;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), rgba(0,0,0,0.06));
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card span {
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      z-index: 1;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-heading small {
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 68ch;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      font-size: 1.55rem;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .list {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-card {
+      background: white;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .gallery-card .caption {
+      padding: 18px;
+    }
+
+    .gallery-card .caption h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .gallery-card .caption p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .testimonial-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .testimonial {
+      padding: 24px;
+      border-radius: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial p {
+      margin: 0 0 16px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .testimonial span {
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 420px;
+      border: 0;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta {
+      margin: 42px 0 24px;
+      padding: 36px;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(127, 79, 29, 0.96), rgba(187, 123, 54, 0.9));
+      color: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta h3 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .cta p {
+      margin: 0;
+      max-width: 60ch;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .footer {
+      padding: 18px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-shell,
+      .split,
+      .location,
+      .gallery,
+      .testimonial-wrap,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-gallery {
+        grid-template-rows: auto;
+      }
+
+      .hero-copy {
+        padding: 34px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        max-width: 8ch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .cta {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Chikmik Hotel</a>
+      <div class="nav-links">
+        <a href="#story">Story</a>
+        <a href="#ambience">Ambience</a>
+        <a href="#guests">Guests</a>
+        <a href="#location">Location</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-shell">
+      <div class="hero-copy fade-up">
+        <div class="eyebrow">Boutique stay in Guwahati</div>
+        <h1>Warm stays, bright moments, happy memories.</h1>
+        <p>
+          Chikmik Hotel brings together soft comfort, lively ambience and the easy spirit of Guwahati.
+          This concept page highlights a welcoming stay experience with visual cues inspired by public
+          Chikmik and Guwahati references available on the web.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ambience">Explore ambience</a>
+          <a class="btn btn-secondary" href="#location">View location</a>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <div class="hero-card fade-up">
+          <img src="https://p16-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/172fa56924bbeedf0246e739d5e9d2d0~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546283&x-signature=lQfnM%2FpISgphFi%2FoGW1MjxIPqgQ%3D" alt="Chikmik exterior ambience" />
+          <span>Arrival with character</span>
+        </div>
+        <div class="hero-card fade-up">
+          <img src="https://p19-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/be0bc08cfdcf9079aa5b976704d611ea~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546283&x-signature=IZGf7iFhXsblGFx4eH1IBPIWM6k%3D" alt="Guests enjoying the property" />
+          <span>Guest moments that feel easy</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <small>Why Chikmik</small>
+          <h2>A colorful stay shaped around comfort and connection.</h2>
+          <p>
+            Designed like a modern boutique hotel, this landing page blends earthy tones, soft lighting and
+            photo-led storytelling to make the property feel warm and memorable. The page focuses on exactly what
+            guests usually care about first: ambience, trust, location and the emotional feel of a stay.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat fade-up">
+            <strong>4.4</strong>
+            <span>Public rating found for `Chikmik` in Guwahati on a local listing page.</span>
+          </div>
+          <div class="stat fade-up">
+            <strong>152</strong>
+            <span>Public reviews referenced on the same listing, helping support the “happy customers” angle.</span>
+          </div>
+          <div class="stat fade-up">
+            <strong>10 am</strong>
+            <span>Typical daily opening hour listed publicly, useful here as an availability reference cue.</span>
+          </div>
+          <div class="stat fade-up">
+            <strong>781022</strong>
+            <span>Guwahati postal area used to anchor the page in a real city location.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="panel fade-up">
+          <h3>Stay feel</h3>
+          <p>
+            The site positions Chikmik as a stylish, intimate hotel with a lively local personality. Large visuals,
+            rounded cards and warm gradients create a premium but inviting mood that works well for a small property,
+            boutique stay or hospitality brand refresh.
+          </p>
+          <ul class="list">
+            <li>Photo-first storytelling for instant visual appeal</li>
+            <li>Warm palette inspired by evening lighting and wood textures</li>
+            <li>Mobile-friendly single-page layout for quick browsing</li>
+          </ul>
+        </div>
+        <div class="panel fade-up">
+          <h3>Guest promise</h3>
+          <p>
+            The messaging leans into ease, friendliness and memorable moments. That makes the page useful not only
+            as a visual concept, but also as a ready starting point for a hotel, staycation listing or booking-focused
+            homepage once you have final room details and direct contact information.
+          </p>
+          <ul class="list">
+            <li>Clear sections for ambience, testimonials and map access</li>
+            <li>Calls to action placed where users naturally pause</li>
+            <li>Simple structure that is easy to expand with rooms and pricing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ambience">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <small>Ambience</small>
+          <h2>Visual moments that sell the mood before the booking.</h2>
+          <p>
+            These cards are arranged to emphasize first impressions, intimate corners and relaxed guest energy.
+            They help the hotel feel lived-in, happy and social rather than generic.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <article class="gallery-card fade-up">
+            <img src="https://p16-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/897bddcd1c07bf9b79a14db956fe7756~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546295&x-signature=rO%2Bbj2uBc9u5FHzo55IEJeVpknk%3D" alt="Chikmik ambience visual" />
+            <div class="caption">
+              <h3>Warm entrance</h3>
+              <p>A strong first visual that gives the brand an instantly recognizable, welcoming face.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card fade-up">
+            <img src="https://p16-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/d5b731c23d408993c9f5338ec8fe1bd2~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546283&x-signature=jCNAQS7E1MXtC4rsFdND%2B75Jx4s%3D" alt="Hotel style ambience" />
+            <div class="caption">
+              <h3>Bright social corners</h3>
+              <p>Useful for showing the property as cheerful, polished and ready for memorable stays.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card fade-up">
+            <img src="https://p19-cc-image-search-sign-sg.ibyteimg.com/tos-alisg-i-h9hire4aei-sg/image/be0bc08cfdcf9079aa5b976704d611ea~tplv-h9hire4aei-image.jpeg?rk3s=add9cc80&x-expires=1786546283&x-signature=IZGf7iFhXsblGFx4eH1IBPIWM6k%3D" alt="Happy guests at Chikmik" />
+            <div class="caption">
+              <h3>Happy guest energy</h3>
+              <p>A softer, people-centered visual that supports the idea of good service and good memories.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guests">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <small>Guests</small>
+          <h2>Words that reinforce warmth, quality and a good atmosphere.</h2>
+          <p>
+            These testimonial cards are adapted from public review language around Chikmik in Guwahati and presented
+            here as hospitality-style proof points to support a “happy customers” section.
+          </p>
+        </div>
+
+        <div class="testimonial-wrap">
+          <article class="testimonial fade-up">
+            <p>“Great place to work, very professional and friendly, with a great environment.”</p>
+            <strong>Public review voice</strong>
+            <span>Highlights friendliness and ambience</span>
+          </article>
+          <article class="testimonial fade-up">
+            <p>“Awesome environment and always ready to help customers.”</p>
+            <strong>Public review voice</strong>
+            <span>Supports a guest-care narrative</span>
+          </article>
+          <article class="testimonial fade-up">
+            <p>“Well established, quality-focused and comfortable.”</p>
+            <strong>Public review voice</strong>
+            <span>Useful for trust and premium positioning</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <small>Location</small>
+          <h2>Placed in Guwahati, close to the city’s everyday rhythm.</h2>
+          <p>
+            This section grounds the website in a real Guwahati address reference so the property feels tangible.
+            You can later swap this block with exact hotel directions, phone number, booking links and nearby landmarks.
+          </p>
+        </div>
+
+        <div class="location">
+          <div class="panel fade-up">
+            <h3>Visit Chikmik</h3>
+            <p>
+              `23, Mandir Path, Jaya Nagar, Khanapara, Guwahati, Assam 781022`
+            </p>
+            <p>
+              The current page frames Chikmik as a warm boutique-stay experience for Guwahati visitors while keeping the
+              structure flexible enough for a hotel, stay, lodge or premium homestay brand.
+            </p>
+            <p>
+              Add room categories, tariff plans, a WhatsApp booking button and gallery updates to make it fully launch-ready.
+            </p>
+            <a class="btn btn-primary" href="https://www.google.com/maps?q=26.1252696,91.8075438" target="_blank" rel="noopener noreferrer">Open map</a>
+          </div>
+
+          <iframe
+            class="map-frame fade-up"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=26.1252696,91.8075438&z=15&output=embed"
+            title="Chikmik Guwahati map"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta fade-up">
+          <div>
+            <h3>Ready to turn this into a real booking site?</h3>
+            <p>
+              I can next add room listings, price cards, contact forms, gallery lightbox behavior, booking buttons,
+              and your final brand details.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built as a responsive landing page concept for `Chikmik Hotel, Guwahati` using public web references and externally hosted visual assets.
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".fade-up").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
